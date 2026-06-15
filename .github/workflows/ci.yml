@@ -1,0 +1,32 @@
+name: CI
+
+# Lightweight quality gate. Deploy itself is handled by Vercel's Git
+# integration (auto preview on PR, prod on push to main) — no secrets needed
+# here. If you later want CI-driven Supabase migrations, add a job that runs
+# `supabase db push` against a staging project with a SUPABASE_ACCESS_TOKEN secret.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Type check (svelte-check)
+        run: npm run check
+      - name: Lint (prettier + eslint)
+        run: npm run lint
+      - name: Build
+        run: npm run build

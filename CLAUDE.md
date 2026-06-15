@@ -16,6 +16,45 @@ Hook (sert engel): `.claude/hooks/preflight-bash.sh` — `git push origin main`,
 
 ---
 
+## Skill kataloğu (`.claude/skills/`)
+
+Bir işe başlamadan önce ilgili skill okunur (read-before-do). 18 generic skill taşındı:
+
+**Disiplin & yetki**
+
+- `workflow-discipline` — **her oturum ilk**; branch/deploy/DB-ops yasakları, asla-dokunma, read-before-do matrisi
+- `rbac-features` — yeni `/api/` endpoint, yeni `(app)/` sayfası, yeni feature → yetkilendirme (zorunlu)
+- `supabase-postgres-best-practices` — migration, RLS, index, query optimizasyonu
+- `1password-env-management` — env var / secret yönetimi
+
+**UI**
+
+- `toast-notifications` — toast/confirm/prompt wrapper (`window.alert/confirm/prompt` YASAK)
+- `loading-ux-patterns` — skeleton, loading state, "donmuş hissi" önleme
+- `svelte-code-writer` — `.svelte` yaz/düzenle (Svelte 5 doc lookup CLI)
+- `svelte-core-bestpractices` — runes, reactivity, event handling best practice
+- `sveltekit-perf-patterns` — load paralelleştirme, streaming SSR, chunk splitting
+- `performance-measurement` — perf before/after ölçümü
+
+**AI agent**
+
+- `agent-framework` — yeni agent / skill / connector
+- `memory-system` — agent memory read/write
+- `agent-memory-consolidation` — memory consolidation pattern'i
+- `skill-creator` — yeni skill yazma / optimize / eval
+
+**Workflow**
+
+- `vercel-workflow` — durable workflow (`'use workflow'` / `'use step'`, serialization, retry)
+- `workflow-pipeline-build` — çok adımlı pipeline kurma
+
+**Error & test**
+
+- `error-monitoring` — `error_logs`, captureException, Slack alert, GitHub issue, spike
+- `vitest` — birim test yazma
+
+---
+
 ## Mimari — neyin nerede olduğu
 
 ```
