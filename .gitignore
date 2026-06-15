@@ -1,0 +1,81 @@
+node_modules
+
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+/.svelte-kit
+/build
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Claude Code
+.mcp.json
+
+# Playwright MCP
+.playwright-mcp/
+
+# Supabase temp
+supabase/.temp/
+
+# Orphaned build artifacts / screenshots
+login-page-final.png
+bigquery-dashboard.html
+
+.workflow-data/
+.well-known/
+
+# Internal handover / session plans (not for repo)
+.claude/handover/
+.claude/handover-*.md
+.claude/plan-*.md
+.claude/scheduled_tasks.lock
+
+# SWC compiler cache
+.swc/
+
+# Local Supabase dev seeds (developer-specific)
+supabase/local-dev/
+supabase/.branches/
+
+# Internal docs / design notes (not for repo) — geçici handover ve plan notları.
+# Pattern docs/* file-level olduğu için exception'lar çalışır.
+# CLAUDE.md referansları + plans dizini için exception:
+docs/*
+!docs/onboarding-quickstart.md
+!docs/developer-handbook.md
+!docs/rls-cheatsheet.md
+!docs/creative-dna-viral-hooks-gap-report.md
+!docs/plans/
+!docs/product-os-data-binding-spec.md
+!docs/product-os-keyword-spec.md
+!docs/product-os-keyword-expansion-spec.md
+!docs/product-os-keyword-discovery-spec.md
+
+# Creative analytics internal project doc — strategy/research log, never commit
+CREATIVE-ANALYTICS.md
+CREATIVE-ANALYTICS-MOCKUP.html
+CREATIVE-ANALYTICS-TECH.html
+CREATIVE-ANALYTICS-AUDIT.md
+CREATIVE-ANALYTICS-ROADMAP.html
+CREATIVE-ANALYTICS-PM.html
+
+# Session handover dosyalari — yeni Claude oturumlarinin kaldigi yerden
+# baslamasi icin yazilan plan/kontekst dosyalari. Repo'ya gitmez.
+HANDOVER-*.md
+
+# rollup-plugin-visualizer cikti (ANALYZE=1 npm run build → bundle-stats.html)
+bundle-stats.html
+coverage/

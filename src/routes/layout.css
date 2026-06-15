@@ -1,0 +1,628 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+@plugin 'daisyui' {
+	themes:
+		midnight-exec --default,
+		midnight-exec-light;
+}
+
+/* ─── Design System Color Tokens ─────────────────────────────────────── */
+@theme {
+	/* Surface hierarchy */
+	--color-surface-container-lowest: #000000;
+	--color-surface-dim: #060e20;
+	--color-surface-container-low: #091328;
+	--color-surface-container: #0f1930;
+	--color-surface-container-high: #141f38;
+	--color-surface-container-highest: #192540;
+	--color-surface-variant: #192540;
+	--color-surface-bright: #1f2b49;
+	--color-background: #060e20;
+
+	/* Brand */
+	--color-primary-dim: #d873ff;
+	--color-primary-fixed: #d978ff;
+	--color-primary-fixed-dim: #d161fe;
+	--color-inverse-primary: #961fc3;
+	--color-on-primary: #4f006c;
+	--color-on-primary-fixed: #000000;
+	--color-on-primary-fixed-variant: #4c0068;
+	--color-primary-container: #d978ff;
+	--color-on-primary-container: #3d0055;
+
+	--color-secondary-dim: #8596ff;
+	--color-secondary-container: #293ca0;
+	--color-on-secondary: #001367;
+	--color-on-secondary-container: #c7cdff;
+	--color-secondary-fixed: #c9cfff;
+	--color-secondary-fixed-dim: #b7c0ff;
+	--color-on-secondary-fixed: #10268d;
+	--color-on-secondary-fixed-variant: #3447ab;
+
+	--color-tertiary: #6dddff;
+	--color-tertiary-dim: #00c3eb;
+	--color-tertiary-container: #00d2fd;
+	--color-tertiary-fixed: #00d2fd;
+	--color-tertiary-fixed-dim: #00c3eb;
+	--color-on-tertiary: #004c5e;
+	--color-on-tertiary-container: #004352;
+	--color-on-tertiary-fixed: #002c37;
+	--color-on-tertiary-fixed-variant: #004c5d;
+
+	/* Text */
+	--color-on-surface: #dee5ff;
+	--color-on-surface-variant: #a3aac4;
+	--color-on-background: #dee5ff;
+	--color-inverse-on-surface: #4d556b;
+	--color-inverse-surface: #faf8ff;
+
+	/* Utility */
+	--color-outline: #6d758c;
+	--color-outline-variant: #40485d;
+	--color-error-dim: #d73357;
+	--color-error-container: #a70138;
+	--color-on-error-container: #ffb2b9;
+	--color-surface-tint: #e08dff;
+
+	/* Typography */
+	--font-headline: 'Inter', sans-serif;
+	--font-body: 'Inter', sans-serif;
+	--font-label: 'Inter', sans-serif;
+}
+
+/* ─── DaisyUI Dark Theme — midnight-exec ─────────────────────────────── */
+@plugin 'daisyui/theme' {
+	name: 'midnight-exec';
+	default: true;
+	prefersdark: true;
+	color-scheme: dark;
+
+	/* Surfaces mapped to design system */
+	--color-base-100: oklch(13% 0.05 264); /* #0f1930 surface-container     */
+	--color-base-200: oklch(10% 0.04 264); /* #091328 surface-container-low  */
+	--color-base-300: oklch(16% 0.055 264); /* #141f38 surface-container-high */
+	--color-base-content: oklch(92% 0.04 264); /* #dee5ff on-surface            */
+
+	/* Primary — vivid purple #e08dff */
+	--color-primary: oklch(72% 0.22 296);
+	--color-primary-content: oklch(22% 0.19 297);
+
+	/* Secondary — blue-purple #8596ff */
+	--color-secondary: oklch(67% 0.17 272);
+	--color-secondary-content: oklch(99% 0.002 272);
+
+	/* Accent — cyan #6dddff */
+	--color-accent: oklch(86% 0.11 205);
+	--color-accent-content: oklch(22% 0.08 205);
+
+	/* Neutral — #192540 surface-variant */
+	--color-neutral: oklch(18% 0.05 264);
+	--color-neutral-content: oklch(92% 0.04 264);
+
+	/* Semantic */
+	--color-info: oklch(86% 0.11 205);
+	--color-info-content: oklch(22% 0.08 205);
+
+	--color-success: oklch(62% 0.19 150);
+	--color-success-content: oklch(99% 0.002 150);
+
+	--color-warning: oklch(76% 0.18 75);
+	--color-warning-content: oklch(18% 0.04 75);
+
+	/* Error — #ff6e84 */
+	--color-error: oklch(69% 0.22 12);
+	--color-error-content: oklch(99% 0.002 12);
+
+	--radius-selector: 0.5rem;
+	--radius-field: 0.375rem;
+	--radius-box: 0.75rem;
+	--size-selector: 0.25rem;
+	--size-field: 0.25rem;
+	--border: 1px;
+	--depth: 1;
+	--noise: 0;
+}
+
+/* ─── DaisyUI Light Theme — midnight-exec-light ──────────────────────── */
+@plugin 'daisyui/theme' {
+	name: 'midnight-exec-light';
+	default: false;
+	prefersdark: false;
+	color-scheme: light;
+
+	/* Lavender-tinted surfaces — NOT grey */
+	--color-base-100: oklch(97% 0.018 285); /* #f0e8ff area — soft lavender     */
+	--color-base-200: oklch(94% 0.022 285); /* slightly deeper lavender          */
+	--color-base-300: oklch(90% 0.026 285); /* lavender-blue mid                 */
+	--color-base-content: oklch(7% 0.04 285); /* #0d0b18 — near-black, lavender tint */
+
+	/* Primary — darker purple for light bg #6544c6 */
+	--color-primary: oklch(42% 0.22 280);
+	--color-primary-content: oklch(99% 0.002 280);
+
+	/* Secondary — blue */
+	--color-secondary: oklch(57% 0.19 255);
+	--color-secondary-content: oklch(99% 0.002 255);
+
+	/* Accent — teal */
+	--color-accent: oklch(52% 0.13 180);
+	--color-accent-content: oklch(99% 0.002 180);
+
+	/* Neutral — purple-tinted muted #8b7aaa */
+	--color-neutral: oklch(56% 0.07 285);
+	--color-neutral-content: oklch(99% 0.002 285);
+
+	/* Semantic */
+	--color-info: oklch(57% 0.19 255);
+	--color-info-content: oklch(99% 0.002 255);
+
+	/* Success — dark green #0f8a6a */
+	--color-success: oklch(52% 0.15 165);
+	--color-success-content: oklch(99% 0.002 165);
+
+	--color-warning: oklch(60% 0.19 75);
+	--color-warning-content: oklch(18% 0.04 75);
+
+	/* Error — #c0392b */
+	--color-error: oklch(44% 0.19 25);
+	--color-error-content: oklch(99% 0.002 25);
+
+	--radius-selector: 0.5rem;
+	--radius-field: 0.375rem;
+	--radius-box: 0.75rem;
+	--size-selector: 0.25rem;
+	--size-field: 0.25rem;
+	--border: 1px;
+	--depth: 1;
+	--noise: 0;
+}
+
+/* ─── Theme-aware accent variables (apply to BOTH themes) ─────────────
+	 light-dark() picks the variant from the active color-scheme. Both
+	 themes declare color-scheme: dark / light in their daisy blocks
+	 above, so defining these once on :root is enough for both. Use them
+	 anywhere a hardcoded pink/cyan/green/amber/red accent was reading
+	 fine in dark but vanishing against the light lavender surface. */
+:root {
+	/* Pink: dark side vibrant, light side pushed toward a deeper magenta
+		 so pills + badge text carry real weight against the pale lavender
+		 body. Tuned 2026-04-22 after QA flagged the previous shades as
+		 "still too fluorescent" in light mode.
+		 - -text  → pill text / badge label on light surfaces; very deep.
+		 - -solid → large active-state fill (toggle buttons, selected tab);
+		            slightly lighter so white foreground still reads. */
+	--accent-pink-text: light-dark(#5c1a87, #e08dff);
+	--accent-pink-solid: light-dark(#7a2aaa, #e08dff);
+	--accent-pink-bg: light-dark(rgba(92, 26, 135, 0.14), rgba(224, 141, 255, 0.15));
+	--accent-pink-border: light-dark(rgba(92, 26, 135, 0.4), rgba(224, 141, 255, 0.35));
+
+	--accent-cyan-text: light-dark(#0b7a96, #6dddff);
+	--accent-cyan-bg: light-dark(rgba(11, 122, 150, 0.12), rgba(109, 221, 255, 0.15));
+	--accent-cyan-border: light-dark(rgba(11, 122, 150, 0.35), rgba(109, 221, 255, 0.35));
+
+	--accent-green-text: light-dark(#0f7a5b, #4ade80);
+	--accent-green-bg: light-dark(rgba(15, 138, 106, 0.12), rgba(34, 197, 94, 0.15));
+	--accent-green-border: light-dark(rgba(15, 138, 106, 0.35), rgba(34, 197, 94, 0.35));
+
+	--accent-amber-text: light-dark(#a15c0e, #f59e0b);
+	--accent-amber-bg: light-dark(rgba(245, 158, 11, 0.12), rgba(245, 158, 11, 0.15));
+	--accent-amber-border: light-dark(rgba(245, 158, 11, 0.35), rgba(245, 158, 11, 0.35));
+
+	--accent-red-text: light-dark(#b91c1c, #ef4444);
+	--accent-red-bg: light-dark(rgba(185, 28, 28, 0.1), rgba(239, 68, 68, 0.1));
+	--accent-red-border: light-dark(rgba(185, 28, 28, 0.3), rgba(239, 68, 68, 0.3));
+
+	/* Rose: kırmızı–pembe arası ton — uyarı/eksik alan rozetleri için
+	   amber'dan daha "alarm" bir his veriyor ama red kadar destructive
+	   değil. Tailwind rose palette üzerinden tunelendi. */
+	--accent-rose-text: light-dark(#be185d, #fb7185);
+	--accent-rose-solid: light-dark(#e11d48, #fb7185);
+	--accent-rose-bg: light-dark(rgba(225, 29, 72, 0.12), rgba(251, 113, 133, 0.15));
+	--accent-rose-border: light-dark(rgba(225, 29, 72, 0.35), rgba(251, 113, 133, 0.4));
+
+	/* Violet: revenue metriği + mor vurgu rozetleri. Tailwind violet 700/400.
+	   (Eskiden referans ediliyordu ama tanımsızdı → renksiz nokta/border'ları
+	   düzeltir.) */
+	--accent-violet-text: light-dark(#6d28d9, #a78bfa);
+	--accent-violet-bg: light-dark(rgba(109, 40, 217, 0.12), rgba(167, 139, 250, 0.15));
+	--accent-violet-border: light-dark(rgba(109, 40, 217, 0.35), rgba(167, 139, 250, 0.4));
+
+	/* Yellow: CTR metriği + sarı vurgu. amber'dan daha "saf sarı" (Tailwind
+	   yellow 700/400) — metrik noktalarında ayırt edicilik için. */
+	--accent-yellow-text: light-dark(#a16207, #facc15);
+	--accent-yellow-bg: light-dark(rgba(161, 98, 7, 0.12), rgba(250, 204, 21, 0.15));
+	--accent-yellow-border: light-dark(rgba(161, 98, 7, 0.35), rgba(250, 204, 21, 0.4));
+
+	/* Platform branding — Facebook & TikTok 2026-05-01.
+	   Her Facebook UI elemanı (platform pill, filter chip, launch banner,
+	   status badge platform bağlamında) `--accent-blue-*` token'ları kullanır;
+	   TikTok için `--accent-tiktok-*`. Hardcoded #1877F2 / #000 yasak — token
+	   zorunlu. Memory: project_ui_design_system.md "Platform branding rule". */
+
+	/* Facebook brand blue — vivid social color (#1877F2). Light tarafta
+	   #0052B4'a derinleştirildi; dark'ta #5b9dff lighter variant okunaklılık
+	   için. Solid (active fill) tarafı brand-true #1877F2. */
+	--accent-blue-text: light-dark(#0052b4, #5b9dff);
+	--accent-blue-solid: light-dark(#1877f2, #5b9dff);
+	--accent-blue-bg: light-dark(rgba(24, 119, 242, 0.12), rgba(91, 157, 255, 0.15));
+	--accent-blue-border: light-dark(rgba(24, 119, 242, 0.35), rgba(91, 157, 255, 0.4));
+
+	/* TikTok monochrome — black primary, light gray accent. Dark'ta açık
+	   gri (text/border kontrastı için), light'ta neredeyse pure black. */
+	--accent-tiktok-text: light-dark(#2f2f2f, #d0d0d0);
+	--accent-tiktok-solid: light-dark(#000000, #e0e0e0);
+	--accent-tiktok-bg: light-dark(rgba(47, 47, 47, 0.1), rgba(208, 208, 208, 0.12));
+	--accent-tiktok-border: light-dark(rgba(47, 47, 47, 0.35), rgba(208, 208, 208, 0.3));
+
+	/* ─── Capability badge intensity ramp (admin/capabilities matrix) ──
+	   Tek hue (brand purple), 4 step. Icon (✓/👁/D/—) zaten anlam taşıyor;
+	   renkler intensity rampaymış gibi davranır. Light mode'da solid bg +
+	   sharp border (low-alpha rgba değil) → keskin kontrast. */
+	--cap-full-text: light-dark(#3d0d6b, #e08dff);
+	--cap-full-bg: light-dark(#e9d8ff, rgba(224, 141, 255, 0.18));
+	--cap-full-border: light-dark(#9d6ed1, rgba(224, 141, 255, 0.45));
+
+	--cap-view-text: light-dark(#5c1a87, #c89af0);
+	--cap-view-bg: light-dark(#f1e6ff, rgba(224, 141, 255, 0.1));
+	--cap-view-border: light-dark(#b89cd9, rgba(224, 141, 255, 0.25));
+
+	--cap-partial-text: light-dark(#7a4caa, #a87fce);
+	--cap-partial-bg: light-dark(#f7f0ff, rgba(224, 141, 255, 0.05));
+	--cap-partial-border: light-dark(#d4c4e8, rgba(224, 141, 255, 0.15));
+
+	--cap-none-text: light-dark(#6b7280, rgba(218, 222, 235, 0.45));
+	--cap-none-bg: light-dark(#f3f4f6, rgba(255, 255, 255, 0.02));
+	--cap-none-border: light-dark(#d1d5db, rgba(255, 255, 255, 0.06));
+
+	--cap-dirty-outline: light-dark(#7a2aaa, rgba(224, 141, 255, 0.55));
+}
+
+/* ─── Theme-aware CSS Variables ─────────────────────────────────────── */
+:root,
+[data-theme='midnight-exec'] {
+	--surface-card: rgba(15, 25, 48, 0.6);
+	--surface-sidebar: rgba(0, 0, 0, 0.75);
+	--surface-popup: rgba(10, 18, 40, 0.98);
+	/* Sticky hücreler için fully-opaque yüzeyler — transparan --surface-card
+	   altından kaydırılan sütunun görünmesini engeller. Body-bg'ye yakın
+	   tonlar tercih edildi; sınır shadow'u ile yumuşak geçiş sağlanır. */
+	--surface-sticky: #0a1124;
+	--surface-sticky-header: #080e1c;
+	--surface-sticky-selected: #1e1640;
+	--surface-sticky-shadow: rgba(0, 0, 0, 0.45);
+	--border-subtle: rgba(255, 255, 255, 0.08);
+	--body-bg: #03060f;
+	--color-trend-up: #6dddff;
+	--color-trend-down: #ff6e84;
+	--active-nav-bg: rgba(177, 65, 222, 0.2);
+	--active-nav-color: #e08dff;
+	--inactive-nav-color: rgba(222, 229, 255, 0.6);
+	/* Text tokens — dark */
+	--text-primary: #dee5ff;
+	--text-muted: #a3aac4;
+	--text-label: rgba(163, 170, 196, 0.65);
+
+	/* ── Chip tokens (dark) ─────────────────────────────────────── */
+	--chip-date-color: #6dddff;
+	--chip-date-bg: linear-gradient(135deg, rgba(109, 221, 255, 0.12), rgba(133, 150, 255, 0.08));
+	--chip-date-border: rgba(109, 221, 255, 0.2);
+	--chip-date-border-active: rgba(109, 221, 255, 0.33);
+	--chip-date-glow: rgba(109, 221, 255, 0.06);
+	--chip-date-sub: rgba(109, 221, 255, 0.6);
+
+	--chip-product-color: #e08dff;
+	--chip-product-bg: linear-gradient(135deg, rgba(224, 141, 255, 0.16), rgba(167, 139, 250, 0.1));
+	--chip-product-border: rgba(224, 141, 255, 0.33);
+	--chip-product-glow: rgba(224, 141, 255, 0.1);
+
+	/* ── Board-specific tokens (dark) ───────────────────────────────── */
+	--board-bg: #02050f;
+	--board-grid-dot: rgba(255, 255, 255, 0.04);
+
+	/* Node surface & border per layer */
+	--board-node-l0-bg: rgba(109, 221, 255, 0.08); /* tertiary  — cyan   */
+	--board-node-l0-border: rgba(109, 221, 255, 0.35);
+	--board-node-l0-glow: rgba(109, 221, 255, 0.15);
+	--board-node-l0-text: #6dddff;
+	--board-node-l0-badge-bg: rgba(109, 221, 255, 0.15);
+	--board-node-l0-badge-text: #b8f4ff;
+	--board-node-l0-edge: rgba(109, 221, 255, 0.7);
+
+	--board-node-l1-bg: rgba(133, 150, 255, 0.08); /* secondary — blue   */
+	--board-node-l1-border: rgba(133, 150, 255, 0.35);
+	--board-node-l1-glow: rgba(133, 150, 255, 0.15);
+	--board-node-l1-text: #8596ff;
+	--board-node-l1-badge-bg: rgba(133, 150, 255, 0.15);
+	--board-node-l1-badge-text: #c2caff;
+	--board-node-l1-edge: rgba(133, 150, 255, 0.7);
+
+	--board-node-l2-bg: rgba(52, 211, 153, 0.08); /* emerald   — teal   */
+	--board-node-l2-border: rgba(52, 211, 153, 0.35);
+	--board-node-l2-glow: rgba(52, 211, 153, 0.12);
+	--board-node-l2-text: #34d399;
+	--board-node-l2-badge-bg: rgba(52, 211, 153, 0.15);
+	--board-node-l2-badge-text: #a7f3d0;
+	--board-node-l2-edge: rgba(52, 211, 153, 0.65);
+
+	--board-node-l3-bg: rgba(224, 141, 255, 0.08); /* primary   — purple */
+	--board-node-l3-border: rgba(224, 141, 255, 0.35);
+	--board-node-l3-glow: rgba(224, 141, 255, 0.15);
+	--board-node-l3-text: #e08dff;
+	--board-node-l3-badge-bg: rgba(224, 141, 255, 0.15);
+	--board-node-l3-badge-text: #f3c8ff;
+	--board-node-l3-edge: rgba(224, 141, 255, 0.7);
+
+	--board-node-l4-bg: rgba(251, 146, 60, 0.08); /* orange    — warm   */
+	--board-node-l4-border: rgba(251, 146, 60, 0.35);
+	--board-node-l4-glow: rgba(251, 146, 60, 0.12);
+	--board-node-l4-text: #fb923c;
+	--board-node-l4-badge-bg: rgba(251, 146, 60, 0.15);
+	--board-node-l4-badge-text: #fed7aa;
+	--board-node-l4-edge: rgba(251, 146, 60, 0.6);
+
+	--board-node-l5-bg: rgba(216, 115, 255, 0.1); /* primary-dim — violet */
+	--board-node-l5-border: rgba(216, 115, 255, 0.4);
+	--board-node-l5-glow: rgba(216, 115, 255, 0.18);
+	--board-node-l5-text: #d873ff;
+	--board-node-l5-badge-bg: rgba(216, 115, 255, 0.18);
+	--board-node-l5-badge-text: #f0b8ff;
+	--board-node-l5-edge: rgba(216, 115, 255, 0.7);
+
+	/* Node selected ring */
+	--board-node-selected-ring: rgba(224, 141, 255, 0.5);
+	--board-node-hover-ring: rgba(255, 255, 255, 0.15);
+
+	/* Panel */
+	--board-panel-bg: rgba(9, 19, 40, 0.95);
+	--board-panel-border: rgba(255, 255, 255, 0.08);
+
+	/* Search bar */
+	--board-search-bg: rgba(15, 25, 48, 0.75);
+	--board-search-border: rgba(255, 255, 255, 0.1);
+
+	/* Zoom toolbar */
+	--board-zoom-bg: rgba(15, 25, 48, 0.8);
+	--board-zoom-btn-bg: rgba(255, 255, 255, 0.06);
+	--board-zoom-btn-hover: rgba(255, 255, 255, 0.12);
+	--board-zoom-active-bg: rgba(224, 141, 255, 0.18);
+	--board-zoom-active-text: #e08dff;
+	--board-zoom-active-border: rgba(224, 141, 255, 0.3);
+}
+
+[data-theme='midnight-exec-light'] {
+	--surface-card: rgba(255, 255, 255, 0.6);
+	--surface-sidebar: rgba(255, 255, 255, 0.55);
+	--surface-popup: rgba(248, 244, 255, 0.99);
+	/* Sticky yüzeyler — light mode. Body lavender'ına yakın, nötr-krem
+	   bir ton; salt beyaz body ile çarpışıyordu. */
+	--surface-sticky: #faf5ff;
+	--surface-sticky-header: #f3ecfc;
+	--surface-sticky-selected: #e6d8ff;
+	--surface-sticky-shadow: rgba(30, 10, 60, 0.12);
+	--border-subtle: rgba(101, 68, 198, 0.12);
+	--body-bg: #f0e8ff;
+	--color-trend-up: #0f8a6a;
+	--color-trend-down: #c0392b;
+	--active-nav-bg: rgba(101, 68, 198, 0.12);
+	--active-nav-color: #6544c6;
+	--inactive-nav-color: #8b7aaa;
+	/* Text tokens — light (near-black, lavender-tinted) */
+	--text-primary: #0d0b18;
+	--text-muted: #3d3852;
+	--text-label: #5a5470;
+
+	/* ── Chip tokens (light) ────────────────────────────────────── */
+	--chip-date-color: #0b7a96;
+	--chip-date-bg: linear-gradient(135deg, rgba(11, 122, 150, 0.1), rgba(60, 80, 180, 0.06));
+	--chip-date-border: rgba(11, 122, 150, 0.25);
+	--chip-date-border-active: rgba(11, 122, 150, 0.4);
+	--chip-date-glow: rgba(11, 122, 150, 0.08);
+	--chip-date-sub: rgba(11, 122, 150, 0.55);
+
+	--chip-product-color: #8b35b8;
+	--chip-product-bg: linear-gradient(135deg, rgba(139, 53, 184, 0.12), rgba(101, 68, 198, 0.08));
+	--chip-product-border: rgba(139, 53, 184, 0.3);
+	--chip-product-glow: rgba(139, 53, 184, 0.1);
+
+	/* ── Board-specific tokens (light) ──────────────────────────────── */
+	--board-bg: #e8eeff;
+	--board-grid-dot: rgba(80, 60, 140, 0.08);
+
+	--board-node-l0-bg: rgba(0, 150, 180, 0.08);
+	--board-node-l0-border: rgba(0, 150, 180, 0.35);
+	--board-node-l0-glow: rgba(0, 150, 180, 0.12);
+	--board-node-l0-text: #0077aa;
+	--board-node-l0-badge-bg: rgba(0, 150, 180, 0.12);
+	--board-node-l0-badge-text: #005588;
+	--board-node-l0-edge: rgba(0, 150, 180, 0.6);
+
+	--board-node-l1-bg: rgba(80, 100, 220, 0.07);
+	--board-node-l1-border: rgba(80, 100, 220, 0.3);
+	--board-node-l1-glow: rgba(80, 100, 220, 0.1);
+	--board-node-l1-text: #3447ab;
+	--board-node-l1-badge-bg: rgba(80, 100, 220, 0.12);
+	--board-node-l1-badge-text: #1c2e7a;
+	--board-node-l1-edge: rgba(80, 100, 220, 0.55);
+
+	--board-node-l2-bg: rgba(15, 138, 106, 0.07);
+	--board-node-l2-border: rgba(15, 138, 106, 0.3);
+	--board-node-l2-glow: rgba(15, 138, 106, 0.1);
+	--board-node-l2-text: #0f8a6a;
+	--board-node-l2-badge-bg: rgba(15, 138, 106, 0.12);
+	--board-node-l2-badge-text: #065544;
+	--board-node-l2-edge: rgba(15, 138, 106, 0.55);
+
+	--board-node-l3-bg: rgba(101, 68, 198, 0.07);
+	--board-node-l3-border: rgba(101, 68, 198, 0.3);
+	--board-node-l3-glow: rgba(101, 68, 198, 0.1);
+	--board-node-l3-text: #6544c6;
+	--board-node-l3-badge-bg: rgba(101, 68, 198, 0.12);
+	--board-node-l3-badge-text: #3d2080;
+	--board-node-l3-edge: rgba(101, 68, 198, 0.55);
+
+	--board-node-l4-bg: rgba(180, 80, 20, 0.07);
+	--board-node-l4-border: rgba(180, 80, 20, 0.3);
+	--board-node-l4-glow: rgba(180, 80, 20, 0.1);
+	--board-node-l4-text: #b45214;
+	--board-node-l4-badge-bg: rgba(180, 80, 20, 0.12);
+	--board-node-l4-badge-text: #7c2d08;
+	--board-node-l4-edge: rgba(180, 80, 20, 0.5);
+
+	--board-node-l5-bg: rgba(130, 60, 180, 0.07);
+	--board-node-l5-border: rgba(130, 60, 180, 0.3);
+	--board-node-l5-glow: rgba(130, 60, 180, 0.1);
+	--board-node-l5-text: #8230c0;
+	--board-node-l5-badge-bg: rgba(130, 60, 180, 0.12);
+	--board-node-l5-badge-text: #4c1480;
+	--board-node-l5-edge: rgba(130, 60, 180, 0.55);
+
+	--board-node-selected-ring: rgba(101, 68, 198, 0.45);
+	--board-node-hover-ring: rgba(101, 68, 198, 0.15);
+
+	--board-panel-bg: rgba(248, 244, 255, 0.97);
+	--board-panel-border: rgba(101, 68, 198, 0.12);
+
+	--board-search-bg: rgba(255, 255, 255, 0.75);
+	--board-search-border: rgba(101, 68, 198, 0.18);
+
+	--board-zoom-bg: rgba(255, 255, 255, 0.8);
+	--board-zoom-btn-bg: rgba(101, 68, 198, 0.07);
+	--board-zoom-btn-hover: rgba(101, 68, 198, 0.14);
+	--board-zoom-active-bg: rgba(101, 68, 198, 0.14);
+	--board-zoom-active-text: #6544c6;
+	--board-zoom-active-border: rgba(101, 68, 198, 0.3);
+}
+
+/* ─── Global Utilities ───────────────────────────────────────────────── */
+@layer base {
+	body {
+		font-family: 'Inter', sans-serif;
+		background-color: var(--body-bg);
+		overflow-x: hidden;
+	}
+
+	.material-symbols-outlined {
+		font-variation-settings:
+			'FILL' 0,
+			'wght' 400,
+			'GRAD' 0,
+			'opsz' 24;
+	}
+}
+
+@layer components {
+	.glass-panel {
+		backdrop-filter: blur(40px);
+		-webkit-backdrop-filter: blur(40px);
+		border: 1px solid var(--border-subtle);
+	}
+
+	/* Popup/dropdown panel — opaque with blur fallback */
+	.popup-panel {
+		background: var(--surface-popup) !important;
+		border: 1px solid var(--border-subtle);
+		backdrop-filter: blur(24px) saturate(1.2);
+		-webkit-backdrop-filter: blur(24px) saturate(1.2);
+	}
+
+	/* Auto-apply blur to any element using surface-popup background */
+	[style*='surface-popup'] {
+		backdrop-filter: blur(24px) saturate(1.2);
+		-webkit-backdrop-filter: blur(24px) saturate(1.2);
+	}
+
+	/* Dark mode atmosphere */
+	.liquid-gradient {
+		background:
+			radial-gradient(ellipse at 20% 0%, rgba(80, 20, 120, 0.35) 0%, transparent 55%),
+			radial-gradient(ellipse at 85% 95%, rgba(15, 40, 100, 0.3) 0%, transparent 55%);
+	}
+
+	/* Light mode — lavender → periwinkle → mint gradient (full coverage, no opacity fade needed) */
+	[data-theme='midnight-exec-light'] .liquid-gradient {
+		background: linear-gradient(135deg, #f0e8ff 0%, #e8f0ff 50%, #e8fff4 100%);
+		opacity: 1 !important;
+	}
+
+	/* ── Board node glass surface ─────────────────────────────────── */
+	.board-node {
+		backdrop-filter: blur(20px);
+		-webkit-backdrop-filter: blur(20px);
+		transition:
+			transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),
+			box-shadow 200ms ease,
+			border-color 200ms ease;
+	}
+
+	.board-node:hover {
+		transform: scale(1.025);
+	}
+
+	.board-node:focus-visible {
+		outline: 2px solid var(--board-node-selected-ring);
+		outline-offset: 2px;
+	}
+
+	.board-node.is-selected {
+		transform: scale(1.04);
+		box-shadow:
+			0 0 0 2px var(--board-node-selected-ring),
+			0 16px 48px rgba(0, 0, 0, 0.4),
+			0 0 32px var(--board-node-selected-ring);
+	}
+
+	.board-node.is-ghost {
+		opacity: 0.45;
+		border-style: dashed;
+	}
+
+	/* ── Board dot-grid background ────────────────────────────────── */
+	.board-dot-grid {
+		background-image: radial-gradient(circle, var(--board-grid-dot) 1px, transparent 1px);
+		background-size: 28px 28px;
+	}
+
+	/* ── Board search input ────────────────────────────────────────── */
+	.board-search-input {
+		background: var(--board-search-bg);
+		border: 1px solid var(--board-search-border);
+		color: var(--text-primary);
+		backdrop-filter: blur(20px);
+		-webkit-backdrop-filter: blur(20px);
+		transition:
+			border-color 150ms ease,
+			box-shadow 150ms ease;
+	}
+
+	.board-search-input::placeholder {
+		color: var(--text-label);
+	}
+
+	.board-search-input:focus {
+		border-color: rgba(224, 141, 255, 0.45);
+		box-shadow: 0 0 0 3px rgba(224, 141, 255, 0.12);
+		outline: none;
+	}
+
+	/* ── Board zoom toolbar button ────────────────────────────────── */
+	.board-zoom-btn {
+		background: var(--board-zoom-btn-bg);
+		color: var(--text-muted);
+		transition:
+			background 150ms ease,
+			color 150ms ease;
+	}
+
+	.board-zoom-btn:hover {
+		background: var(--board-zoom-btn-hover);
+		color: var(--text-primary);
+	}
+
+	.board-zoom-btn.is-active {
+		background: var(--board-zoom-active-bg);
+		color: var(--board-zoom-active-text);
+		border: 1px solid var(--board-zoom-active-border);
+	}
+}
