@@ -28,5 +28,7 @@ jobs:
         run: npm run check
       - name: Lint (prettier + eslint)
         run: npm run lint
+      - name: RBAC drift-lint
+        run: npm run drift-lint
       - name: Build
         run: npm run build
