@@ -11,7 +11,23 @@
 						"statusMessage": "workflow-discipline check"
 					}
 				]
+			},
+			{
+				"matcher": "Write",
+				"hooks": [
+					{
+						"type": "command",
+						"command": ".claude/hooks/preflight-write.sh",
+						"timeout": 10,
+						"statusMessage": "migration-discipline check"
+					}
+				]
 			}
 		]
+	},
+	"statusLine": {
+		"type": "command",
+		"command": ".claude/statusline.sh",
+		"padding": 0
 	}
 }

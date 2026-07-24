@@ -10,7 +10,7 @@ Marketing OS'un çekirdek altyapısından çıkarılmış **generic başlangıç
 
 **Her oturumda ilk:** [`.claude/skills/workflow-discipline/SKILL.md`](./.claude/skills/workflow-discipline/SKILL.md) — branch/deploy, DB-ops yasakları, read-before-do skill matrisi, asla-dokunma listesi.
 
-Hook (sert engel): `.claude/hooks/preflight-bash.sh` — `git push origin main`, prod-like 1Password ref, ad-hoc destructive SQL'i bloklar.
+Hook (sert engel): `.claude/hooks/preflight-bash.sh` — `git push origin main`, prod-like 1Password ref, ad-hoc destructive SQL'i bloklar. `.claude/hooks/preflight-write.sh` — migration dosyasını elle yaratmayı bloklar; migration YALNIZ `npm run db:new "<ad>"` ile açılır. `npm run drift-lint` — feature-gate'siz kalan `/api` route'larını yakalar (CI'da da koşar).
 
 **Asla danışmadan değiştirme:** `package.json` · `supabase/migrations/` · `src/lib/server/` · `src/hooks.server.ts` · `vercel.json` · `.github/` · `.claude/` · RBAC contract (`src/lib/features.ts`, `rbac.ts`, `capabilities.ts`).
 
